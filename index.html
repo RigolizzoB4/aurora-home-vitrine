@@ -65,9 +65,9 @@ footer{background:var(--ink-dark);color:#f5f2ec;padding:45px 0 28px}.foot-grid{d
 (function(){
 'use strict';
 const nav=document.getElementById('main-menu');const toggle=document.getElementById('nav-toggle');
-function setMenuOpen(opened){nav.classList.toggle('open',opened);toggle.setAttribute('aria-expanded',String(opened));toggle.setAttribute('aria-label',opened?'Fechar menu':'Abrir menu')}
-toggle.addEventListener('click',()=>setMenuOpen(!nav.classList.contains('open')));
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
+function closeMenu(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menu')}
+toggle.addEventListener('click',()=>{const opened=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(opened));toggle.setAttribute('aria-label',opened?'Fechar menu':'Abrir menu')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 const filterButtons=[...document.querySelectorAll('[data-filter]')];
 function filterGuides(category){document.querySelectorAll('.guide-card').forEach(card=>{card.hidden=category!=='todos'&&card.dataset.cat!==category});filterButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===category)))}
 filterButtons.forEach(btn=>btn.addEventListener('click',()=>filterGuides(btn.dataset.filter)));
